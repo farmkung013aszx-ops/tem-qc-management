@@ -1,0 +1,309 @@
+
+/* ==============================
+   TEM QC MANAGEMENT SYSTEM
+   Main Layout
+============================== */
+
+.qc-page,
+.qc-dashboard {
+  min-height: 100vh;
+  background: #f3f6fa;
+  color: #1e293b;
+  width: 100%;
+  box-sizing: border-box;
+}
+
+/* ==============================
+   HEADER
+============================== */
+
+.qc-header {
+  background: #12345a;
+  color: white;
+  padding: 24px 5%;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 20px;
+  box-sizing: border-box;
+}
+
+.qc-header h1 {
+  margin: 0 0 6px;
+  font-size: 24px;
+}
+
+.qc-header p {
+  margin: 0;
+  color: #dbeafe;
+}
+
+.qc-logout {
+  background: white;
+  color: #12345a;
+  border: 0;
+  padding: 11px 20px;
+  border-radius: 8px;
+  cursor: pointer;
+  font-size: 14px;
+}
+
+/* ==============================
+   WHITE CONTENT CARD
+============================== */
+
+.qc-content {
+  max-width: 1100px;
+  width: calc(100% - 40px);
+  margin: 40px auto;
+  padding: 35px;
+  background: white;
+  border-radius: 18px;
+  box-shadow: 0 5px 20px rgba(0, 0, 0, 0.08);
+  box-sizing: border-box;
+}
+
+.qc-welcome {
+  margin-bottom: 28px;
+}
+
+.qc-welcome h2 {
+  margin-bottom: 8px;
+}
+
+/* ==============================
+   WIRE SELECTION
+============================== */
+
+.wire-selection {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 24px;
+}
+
+.wire-card {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 14px;
+  padding: 30px;
+  background: white;
+  border: 2px solid #e2e8f0;
+  border-radius: 16px;
+  text-align: left;
+  cursor: pointer;
+  transition: 0.2s;
+  box-sizing: border-box;
+}
+
+.wire-card:hover,
+.wire-card.selected {
+  border-color: #2563eb;
+  box-shadow: 0 8px 24px #1e40af18;
+}
+
+.wire-code {
+  font-size: 32px;
+  font-weight: 800;
+  color: #1d4ed8;
+}
+
+.wire-card strong {
+  font-size: 20px;
+}
+
+.wire-card span:not(.wire-code) {
+  color: #334155;
+}
+
+.wire-card small {
+  color: #64748b;
+}
+
+/* ==============================
+   NEXT BUTTON
+============================== */
+
+.qc-next {
+  margin-top: 28px;
+  padding: 24px;
+  background: white;
+  border-radius: 12px;
+}
+
+.qc-next button {
+  background: #1d4ed8;
+  color: white;
+  border: 0;
+  padding: 12px 24px;
+  border-radius: 8px;
+  cursor: pointer;
+}
+
+/* ==============================
+   TABLET RESPONSIVE
+============================== */
+
+@media (max-width: 768px) {
+
+  .qc-header {
+    padding: 20px 24px;
+  }
+
+  .qc-header h1 {
+    font-size: 21px;
+  }
+
+  .qc-content {
+    width: calc(100% - 32px);
+    margin: 25px auto;
+    padding: 25px;
+  }
+
+  .wire-selection {
+    gap: 16px;
+  }
+
+  .wire-card {
+    padding: 24px;
+  }
+}
+
+/* ==============================
+   MOBILE RESPONSIVE
+============================== */
+
+@media (max-width: 600px) {
+
+  .qc-dashboard,
+  .qc-page {
+    padding: 0;
+    width: 100%;
+    overflow-x: hidden;
+  }
+
+  /* Header */
+  .qc-header {
+    flex-direction: column;
+    align-items: stretch;
+    text-align: center;
+    padding: 20px 16px;
+    gap: 15px;
+  }
+
+  .qc-header h1 {
+    font-size: 19px;
+    line-height: 1.5;
+  }
+
+  .qc-header p {
+    font-size: 13px;
+  }
+
+  .qc-logout {
+    width: 100%;
+    min-height: 44px;
+    font-size: 15px;
+  }
+
+  /* White Content Card */
+  .qc-content {
+    width: calc(100% - 24px);
+    margin: 18px auto;
+    padding: 22px 15px;
+    border-radius: 14px;
+  }
+
+  /* Welcome */
+  .qc-welcome {
+    text-align: center;
+    margin-bottom: 22px;
+  }
+
+  .qc-welcome h2 {
+    font-size: 19px;
+  }
+
+  .qc-welcome p {
+    font-size: 13px;
+    line-height: 1.6;
+  }
+
+  /* Wire Cards */
+  .wire-selection {
+    grid-template-columns: 1fr;
+    gap: 15px;
+  }
+
+  .wire-card {
+    width: 100%;
+    min-width: 0;
+    min-height: 155px;
+    padding: 22px 18px;
+    gap: 12px;
+  }
+
+  .wire-code {
+    font-size: 30px;
+  }
+
+  .wire-card strong {
+    font-size: 18px;
+  }
+
+  .wire-card span:not(.wire-code) {
+    font-size: 14px;
+  }
+
+  .wire-card small {
+    font-size: 12px;
+  }
+
+  /* Next */
+  .qc-next {
+    padding: 18px;
+    margin-top: 20px;
+  }
+
+  .qc-next button {
+    width: 100%;
+    min-height: 46px;
+    font-size: 15px;
+  }
+}
+
+/* ==============================
+   SMALL MOBILE
+============================== */
+
+@media (max-width: 360px) {
+
+  .qc-header h1 {
+    font-size: 17px;
+  }
+
+  .qc-content {
+    padding: 18px 12px;
+  }
+
+  .wire-card {
+    padding: 18px 14px;
+  }
+
+  .wire-code {
+    font-size: 27px;
+  }
+}
+
+/* ==============================
+   GLOBAL
+============================== */
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  overflow-x: hidden;
+}

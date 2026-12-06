@@ -1,0 +1,139 @@
+
+  :root {
+    color-scheme: light;
+    --page-bg: #5BB8F5;
+
+    --surface: #FFFFFF;
+    --ink: #14172B;
+    --muted: #5B5F73;
+    --line: #D6D8E2;
+    --accent: #0B5CAD;
+    --accent-ink: #FFFFFF;
+    --error: #B3261E;
+    --ring: rgba(11, 92, 173, .35);
+    --shadow: 0 10px 28px rgba(20, 35, 60, .12);
+  }
+
+  * { box-sizing: border-box; }
+  [hidden] { display: none !important; }
+  html, body { min-height: 100%; }
+  body {
+    margin: 0;
+    min-height: 100vh;
+    min-height: 100dvh;
+    color: var(--ink);
+    font-family: "Noto Sans Thai", "Sarabun", "Leelawadee UI", "Tahoma", system-ui, sans-serif;
+    font-size: 16px;
+    line-height: 1.6;
+    display: grid;
+    place-items: center;
+    padding: 24px 16px;
+    background: var(--page-bg);
+  }
+
+  .panel {
+    width: 100%;
+    max-width: 400px;
+    background: var(--surface);
+    border: 1px solid #FFFFFF;
+    border-radius: 14px;
+    box-shadow: var(--shadow);
+    padding: 28px 32px 28px;
+  }
+
+  .logo-wrap { text-align: center; }
+  .logo {
+    display: inline-block;
+    background: #FFFFFF;
+    border-radius: 12px;
+    padding: 6px 10px;
+    line-height: 0;
+  }
+  .logo img { width: 132px; height: auto; display: block; }
+
+  .head { text-align: center; margin: 16px 0 22px; }
+  h1 {
+    margin: 0 0 2px;
+    font-size: 1.6rem;
+    font-weight: 700;
+    letter-spacing: -0.01em;
+    line-height: 1.3;
+  }
+  .sub { margin: 0; color: var(--muted); }
+  .field { margin-bottom: 16px; }
+  label { display: block; margin-bottom: 6px; font-weight: 600; font-size: .95rem; }
+
+  .control { position: relative; }
+  input:not([type="checkbox"]) {
+    width: 100%;
+    height: 46px;
+    padding: 0 14px;
+    font: inherit;
+    color: var(--ink);
+    background: transparent;
+    border: 1px solid var(--line);
+    border-radius: 8px;
+    transition: border-color .15s, box-shadow .15s;
+  }
+  input.has-toggle { padding-right: 72px; }
+  input:not([type="checkbox"]):hover { border-color: var(--muted); }
+  input:not([type="checkbox"]):focus-visible {
+    outline: none;
+    border-color: var(--accent);
+    box-shadow: 0 0 0 3px var(--ring);
+  }
+  input[aria-invalid="true"] { border-color: var(--error) !important; }
+
+  .toggle {
+    position: absolute;
+    right: 6px; top: 6px;
+    height: 34px;
+    padding: 0 10px;
+    font: inherit; font-size: .875rem;
+    color: var(--muted);
+    background: none;
+    border: 0;
+    border-radius: 6px;
+    cursor: pointer;
+  }
+  .toggle:hover { color: var(--ink); }
+  .toggle:focus-visible { outline: 2px solid var(--accent); outline-offset: 1px; }
+
+  .hint { margin: 4px 0 0; font-size: .85rem; color: var(--muted); }
+  .error { min-height: 1.4em; margin: 4px 0 0; font-size: .875rem; color: var(--error); }
+
+  .row {
+    display: flex; justify-content: space-between; align-items: center;
+    gap: 12px; margin: 2px 0 20px; font-size: .925rem;
+  }
+  .check { display: flex; align-items: flex-start; gap: 8px; cursor: pointer; font-weight: 400; margin: 0; font-size: .925rem; }
+  .check input { width: 18px; height: 18px; accent-color: var(--accent); margin: 3px 0 0; flex: none; }
+
+  a { color: var(--accent); text-decoration: none; font-weight: 600; }
+  a:hover { text-decoration: underline; }
+  a:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; border-radius: 3px; }
+
+  .submit {
+    width: 100%;
+    height: 48px;
+    font: inherit; font-weight: 700;
+    color: var(--accent-ink);
+    background: var(--accent);
+    border: 0;
+    border-radius: 8px;
+    cursor: pointer;
+    transition: filter .15s, transform .1s;
+  }
+  .submit:hover { filter: brightness(1.15); }
+  .submit:active { transform: translateY(1px); }
+  .submit:focus-visible { outline: 3px solid var(--ring); outline-offset: 2px; }
+  .submit[disabled] { opacity: .7; cursor: progress; }
+
+  .status { min-height: 1.4em; margin: 14px 0 0; text-align: center; font-size: .925rem; }
+  .status.ok { color: var(--accent); }
+  .status.bad { color: var(--error); }
+
+  .foot { margin: 18px 0 0; padding-top: 18px; border-top: 1px solid var(--line); text-align: center; color: var(--muted); font-size: .925rem; }
+
+  @media (max-width: 420px) { .panel { padding: 24px 20px 22px; } }
+  @media (prefers-reduced-motion: reduce) { * { transition: none !important; } }
