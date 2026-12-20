@@ -3,7 +3,7 @@ import { useState } from 'react'
 import { supabase } from '../../supabase'
 import '../../styles/QC.css'
 
-function QCDashboard({ profile }) {
+function QCDashboard({ profile, onContinue }) {
   const [wireType, setWireType] = useState('')
 
   async function handleLogout() {
@@ -29,19 +29,7 @@ function QCDashboard({ profile }) {
       </header>
 
       {/* กรอบสีขาว */}
-      <section
-        className="qc-content"
-        style={{
-          background: '#ffffff',
-          maxWidth: '900px',
-          width: 'calc(100% - 40px)',
-          margin: '30px auto',
-          padding: '35px',
-          borderRadius: '18px',
-          boxShadow: '0 5px 20px rgba(0,0,0,0.12)',
-          boxSizing: 'border-box'
-        }}
-      >
+      <section className="qc-content">
 
         {/* Welcome */}
         <div className="qc-welcome">
@@ -55,6 +43,7 @@ function QCDashboard({ profile }) {
         <div className="wire-selection">
 
           <button
+            type="button"
             className={`wire-card ${wireType === 'CDR' ? 'selected' : ''}`}
             onClick={() => setWireType('CDR')}
           >
@@ -65,6 +54,7 @@ function QCDashboard({ profile }) {
           </button>
 
           <button
+            type="button"
             className={`wire-card ${wireType === 'CDD' ? 'selected' : ''}`}
             onClick={() => setWireType('CDD')}
           >
@@ -84,9 +74,8 @@ function QCDashboard({ profile }) {
             </p>
 
             <button
-              onClick={() =>
-                alert('ขั้นตอนถัดไปจะเป็นหน้ากรอกข้อมูล Order')
-              }
+              type="button"
+              onClick={() => onContinue(wireType)}
             >
               ดำเนินการต่อ
             </button>
